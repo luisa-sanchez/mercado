@@ -4,15 +4,30 @@ require_once("../config/database.php");
 $db = new Database();
 $con = $db->conectar();
 
+// Verificar si el usuario ha iniciado sesión
+if (!isset($_SESSION['id'])) {
+  header("Location: ../login.php");
+  exit;
+}
 
+
+// Obtener datos del usuario logueado
 $sql = $con->prepare("SELECT nombre, id_rol FROM usuarios WHERE id = ?");
 $sql->execute([$_SESSION['id']]);
 $user = $sql->fetch(PDO::FETCH_ASSOC);
 
+if (!$user) {
+    die(" Usuario no encontrado en la base de datos.");
+}
+
+// Obtener el rol del usuario
 $sql = $con->prepare("SELECT roles FROM roles WHERE id = ?");
 $sql->execute([$user['id_rol']]);
 $rol = $sql->fetch(PDO::FETCH_ASSOC);
 
+if (!$rol) {
+    die(" Rol no encontrado en la base de datos.");
+}
 
 $nombre = $user['nombre'];
 $roles = $rol['roles'];
@@ -75,7 +90,7 @@ $roles = $rol['roles'];
     <a href="usuarios.php"><i class="bi bi-people"></i> Gestionar Usuarios</a>
     <a href="compras.php"><i class="bi bi-cart"></i> Ver Compras</a>
     <a href="perfil.php"><i class="bi bi-person-circle"></i> Mi Perfil</a>
-    <a href="../logout.php" class="text-danger"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a>
+    <a href="../includes/logout.php" class="text-danger"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a>
   </div>
 
   

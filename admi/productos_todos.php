@@ -31,7 +31,7 @@ $productos = $sql->fetchAll(PDO::FETCH_ASSOC);
     <a href="categoria_admi.php" class="btn btn-secondary">Volver a Categorías</a>
   </div>
 
-  <!-- 🔍 Filtro de búsqueda -->
+  <!--  Filtro de búsqueda -->
   <div class="input-group mb-4">
     <input type="text" id="busqueda" class="form-control" placeholder="Buscar producto por nombre o descripción...">
     <span class="input-group-text"><i class="bi bi-search"></i></span>

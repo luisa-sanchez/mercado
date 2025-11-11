@@ -15,8 +15,27 @@ $categorias = $sql->fetchAll(PDO::FETCH_ASSOC);
   <meta charset="UTF-8">
   <title>Categorías</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+      
+    header {
+      background-color: #ffe600;
+      padding: 10px 0;
+    }
+    header img {
+      width: 220px;
+      margin-left: 40px;
+    }
+    </style>
 </head>
 <body class="bg-light">
+<header>
+  <img src="../img/logo.webp" alt="Mercado Libre">
+</header>
+<div class="container py-5">
+  <a href="usuario.php" class="btn btn-primary">
+  ← Volver al inicio
+</a>
+
 
 <div class="container py-5">
   <h1 class="text-center mb-4">CATEGORÍAS</h1>

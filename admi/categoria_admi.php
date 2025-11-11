@@ -28,15 +28,18 @@ $categorias = $sql->fetchAll(PDO::FETCH_ASSOC);
     </style>
 </head>
 <body class="bg-light">
-
 <header>
   <img src="../img/logo.webp" alt="Mercado Libre">
 </header>
-
-
 <div class="container py-5">
+  <a href="admin.php" class="btn btn-primary">
+  ← Volver al inicio
+</a>
+
+
   <h1 class="text-center mb-4">CATEGORÍAS</h1>
   <p class="text-center text-muted mb-5">Selecciona una categoría para ver sus productos</p>
+  
 
   <div class="row g-4">
     <?php foreach ($categorias as $cat): ?>

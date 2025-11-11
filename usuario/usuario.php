@@ -116,7 +116,7 @@ $roles = $rol['roles'];
             <i class="bi bi-receipt fs-1 text-success"></i>
             <h5 class="mt-3">Mis Compras</h5>
             <p>Consulta tu historial de compras</p>
-            <a href="compras_usuario.php" class="btn btn-success">Ver compras</a>
+            <a href="historial_compras.php" class="btn btn-success">Ver compras</a>
           </div>
         </div>
       </div>
